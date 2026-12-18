@@ -20,5 +20,15 @@ services:
       timeout: 5s
       retries: 20
 
+  generator:
+    build: ./generator
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://ledger_app:ledger_app_pass@postgres:5432/ledger
+    command: ["--rate", "${GEN_RATE:-5}", "--late-ratio", "${GEN_LATE_RATIO:-0.05}"]
+    restart: unless-stopped
+
 volumes:
   pgdata:
