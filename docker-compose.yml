@@ -58,6 +58,41 @@ services:
       timeout: 10s
       retries: 20
 
+  connect:
+    image: quay.io/debezium/connect:2.7.3.Final
+    depends_on:
+      kafka:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      BOOTSTRAP_SERVERS: kafka:9092
+      GROUP_ID: ledger-connect
+      CONFIG_STORAGE_TOPIC: _connect_configs
+      OFFSET_STORAGE_TOPIC: _connect_offsets
+      STATUS_STORAGE_TOPIC: _connect_statuses
+      # Single broker, so internal topics need replication factor 1.
+      CONFIG_STORAGE_REPLICATION_FACTOR: 1
+      OFFSET_STORAGE_REPLICATION_FACTOR: 1
+      STATUS_STORAGE_REPLICATION_FACTOR: 1
+      CONNECT_CONFIG_STORAGE_REPLICATION_FACTOR: 1
+      CONNECT_OFFSET_STORAGE_REPLICATION_FACTOR: 1
+      CONNECT_STATUS_STORAGE_REPLICATION_FACTOR: 1
+      HEAP_OPTS: "-Xms256m -Xmx768m"
+    ports:
+      - "8083:8083"
+
+  # One-shot job: waits for Kafka Connect, then registers the connector.
+  connect-init:
+    image: curlimages/curl:8.10.1
+    depends_on:
+      - connect
+    volumes:
+      - ./connectors:/connectors:ro
+      - ./scripts:/scripts:ro
+    entrypoint: ["sh", "/scripts/register-connector.sh"]
+    restart: "no"
+
 volumes:
   pgdata:
   kafkadata:

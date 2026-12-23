@@ -1,0 +1,27 @@
+{
+  "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+  "tasks.max": "1",
+
+  "database.hostname": "postgres",
+  "database.port": "5432",
+  "database.user": "cdc_user",
+  "database.password": "cdc_pass",
+  "database.dbname": "ledger",
+
+  "plugin.name": "pgoutput",
+  "publication.name": "dbz_publication",
+  "publication.autocreate.mode": "disabled",
+  "slot.name": "ledger_slot",
+  "snapshot.mode": "initial",
+
+  "topic.prefix": "ledger",
+  "table.include.list": "public.customers,public.accounts,public.transactions",
+
+  "decimal.handling.mode": "string",
+  "tombstones.on.delete": "false",
+
+  "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+  "key.converter.schemas.enable": "false",
+  "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+  "value.converter.schemas.enable": "false"
+}
