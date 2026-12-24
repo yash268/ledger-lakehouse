@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: silver
+    description: Current state of the bank's tables, kept in sync by the Spark streaming job.
+    database: lake
+    schema: silver
+    tables:
+      - name: customers
+        description: One row per customer.
+      - name: accounts
+        description: One row per account, with its current status and balance in cents.
+      - name: transactions
+        description: Append-only ledger, one row per transaction. Amounts are signed cents.
+
+  - name: bronze
+    description: Every change event captured from the bank, append-only.
+    database: lake
+    schema: bronze
+    tables:
+      - name: accounts_cdc
+        description: Every change to the accounts table, with before and after images and its WAL position.
+
+  - name: bank
+    description: The bank's source database, read-only, for reconciliation.
+    database: bank
+    schema: public
+    tables:
+      - name: accounts
+      - name: transactions

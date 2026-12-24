@@ -1,0 +1,14 @@
+# How dbt connects to Trino. Local development only: no authentication.
+ledger_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: trino
+      method: none
+      user: dbt
+      host: trino
+      port: 8080
+      http_scheme: http
+      database: lake        # Trino catalog where models are written
+      schema: analytics     # Iceberg namespace for dbt's tables
+      threads: 2

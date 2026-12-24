@@ -167,7 +167,19 @@ services:
       interval: 10s
       timeout: 10s
       retries: 30
-
+# A command-line tool, not a server: run with `docker compose run --rm dbt <command>`.
+  dbt:
+    build: ./dbt
+    image: ledger-dbt
+    profiles: ["tools"]
+    depends_on:
+      trino:
+        condition: service_healthy
+    volumes:
+      - ./dbt:/dbt
+    ports:
+      - "8085:8085"   # dbt docs site (Step 3.5)
+      
 volumes:
   pgdata:
   kafkadata:

@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: account_status_summary
+    description: Number of accounts and money held, by account type and current status.
+
+  - name: account_status_history
+    description: >
+      SCD Type 2 history of each account's status (OPEN, FROZEN, CLOSED), built from every
+      change captured in bronze. One row per period; the current period has is_current = true.
+    columns:
+      - name: account_id
+        description: The account.
+      - name: version
+        description: 1 for the account's first status, then 2, 3, ... for each change.
+      - name: status
+        description: Status during this period.
+      - name: valid_from
+        description: When this status started. Version 1 starts when the account was opened.
+      - name: valid_to
+        description: When the next status started. Null for the current period.
+      - name: is_current
+        description: True for the period the account is in now.
+
+  - name: daily_balances
+    description: >
+      End-of-day balance in cents for every account and every business day (Toronto time)
+      since its first transaction. Built from transaction business time (event_time).
+    columns:
+      - name: account_id
+        description: The account.
+      - name: business_date
+        description: Calendar day in the bank's time zone (America/Toronto).
+      - name: transactions
+        description: Number of transactions that happened on this day.
+      - name: net_change_cents
+        description: Money in minus money out on this day, in cents.
+      - name: closing_balance_cents
+        description: Balance at the end of the day, in cents.
