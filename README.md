@@ -31,21 +31,6 @@ A reconciliation job proves the copy is correct: row counts, every account balan
 
 ---
 
-## Results
-
-Measured on a laptop (Docker Desktop, 8 GB memory), with the generator writing about 5 events per second.
-
-| Metric | Value |
-|---|---|
-| End-to-end latency, PostgreSQL commit → silver table committed (p50 / p95) | X.X s / Y.Y s |
-| Change events processed into bronze | N |
-| Reconciliation | 0 mismatches across N transactions and M account balances |
-| Unparseable messages | 0 |
-
-Latency is measured per micro-batch, from the moment PostgreSQL commits a change to the moment the silver table's MERGE commits. With a 10-second trigger, most of it is time spent waiting for the next batch.
-
----
-
 ## Architecture
 
 ```
