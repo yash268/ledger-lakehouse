@@ -147,6 +147,26 @@ services:
     volumes:
       - checkpoints:/checkpoints
     restart: unless-stopped
+# ---------------------------------------------------------------- Stage 3
+  # SQL engine over the lakehouse (and, read-only, the bank) for dbt and ad-hoc queries.
+  trino:
+    image: trinodb/trino:484
+    depends_on:
+      postgres:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_started
+    mem_limit: 1g
+    ports:
+      - "8090:8080"   # Trino web UI and API (8080 is taken by Kafka UI)
+    volumes:
+      - ./trino/catalog/lake.properties:/etc/trino/catalog/lake.properties:ro
+      - ./trino/catalog/bank.properties:/etc/trino/catalog/bank.properties:ro
+    healthcheck:
+      test: ["CMD-SHELL", "trino --execute 'SELECT 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
 
 volumes:
   pgdata:
