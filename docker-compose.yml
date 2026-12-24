@@ -13,6 +13,7 @@ services:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - ./postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./postgres/02-iceberg-catalog.sql:/docker-entrypoint-initdb.d/02-iceberg-catalog.sql:ro
       - pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d ledger"]
@@ -105,7 +106,19 @@ services:
       KAFKA_CLUSTERS_0_KAFKACONNECT_0_ADDRESS: http://connect:8083
     ports:
       - "8080:8080"
-      
+
+  # ---------------------------------------------------------------- Stage 2
+  # S3-compatible object storage for the lakehouse files (stand-in for AWS S3).
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    command: ["mini", "-dir=/data", "-s3.config=/etc/seaweedfs/s3config.json", "-bucket=warehouse"]
+    ports:
+      - "8333:8333"   # S3 API
+    volumes:
+      - ./seaweedfs/s3config.json:/etc/seaweedfs/s3config.json:ro
+      - seaweeddata:/data
+
 volumes:
   pgdata:
   kafkadata:
+  seaweeddata:
