@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<title>How a change flows through Ledger Lakehouse</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1B2B44"/></marker><marker id="arrD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#4A5A70"/></marker></defs>
+<rect x="1" y="1" width="1398" height="758" rx="18" fill="#FBFCF8" stroke="#D5DDCC" stroke-width="1.5"/>
+<text x="40" y="58" font-size="26" font-weight="700" fill="#1B2B44" text-anchor="start">How a change flows through Ledger Lakehouse</text>
+<text x="40" y="86" font-size="15" font-weight="400" fill="#4A5A70" text-anchor="start">From a customer paying to a reconciled lakehouse, in seconds. Numbers follow the eight steps in the README.</text>
+<rect x="40" y="110" width="270" height="410" rx="14" fill="#F1F4EC" stroke="#CBD6C2" stroke-width="1.2"/>
+<text x="62" y="142" font-size="13" font-weight="700" fill="#4A5A70" text-anchor="start">1</text>
+<text x="80" y="142" font-size="17" font-weight="700" fill="#1B2B44" text-anchor="start">The bank</text>
+<text x="62" y="164" font-size="13" font-weight="400" fill="#4A5A70" text-anchor="start">PostgreSQL, the source of truth</text>
+<rect x="340" y="110" width="270" height="410" rx="14" fill="#F1F4EC" stroke="#CBD6C2" stroke-width="1.2"/>
+<text x="362" y="142" font-size="13" font-weight="700" fill="#4A5A70" text-anchor="start">2</text>
+<text x="380" y="142" font-size="17" font-weight="700" fill="#1B2B44" text-anchor="start">Change capture</text>
+<text x="362" y="164" font-size="13" font-weight="400" fill="#4A5A70" text-anchor="start">every committed change, in order</text>
+<rect x="640" y="110" width="380" height="410" rx="14" fill="#F1F4EC" stroke="#CBD6C2" stroke-width="1.2"/>
+<text x="662" y="142" font-size="13" font-weight="700" fill="#4A5A70" text-anchor="start">3</text>
+<text x="680" y="142" font-size="17" font-weight="700" fill="#1B2B44" text-anchor="start">Lakehouse</text>
+<text x="662" y="164" font-size="13" font-weight="400" fill="#4A5A70" text-anchor="start">Apache Iceberg on S3-compatible storage</text>
+<rect x="1050" y="110" width="310" height="410" rx="14" fill="#F1F4EC" stroke="#CBD6C2" stroke-width="1.2"/>
+<text x="1072" y="142" font-size="13" font-weight="700" fill="#4A5A70" text-anchor="start">4</text>
+<text x="1090" y="142" font-size="17" font-weight="700" fill="#1B2B44" text-anchor="start">Analytics</text>
+<text x="1072" y="164" font-size="13" font-weight="400" fill="#4A5A70" text-anchor="start">questions the bank can't answer</text>
+<rect x="70" y="200" width="210" height="76" rx="10" fill="#FFFFFF" stroke="#1B2B44" stroke-width="1.4"/>
+<text x="175.0" y="235.0" font-size="17" font-weight="600" fill="#1B2B44" text-anchor="middle">Generator</text>
+<text x="175.0" y="257.0" font-size="13.5" font-weight="400" fill="#4A5A70" text-anchor="middle">fake customers, ~5 events/s</text>
+<path d="M70 352 v96 a105.0 12 0 0 0 210 0 v-96" fill="#E3ECDD" stroke="#1B2B44" stroke-width="1.4"/>
+<ellipse cx="175.0" cy="352" rx="105.0" ry="12" fill="#E3ECDD" stroke="#1B2B44" stroke-width="1.4"/>
+<text x="175.0" y="403.0" font-size="17" font-weight="600" fill="#1B2B44" text-anchor="middle">PostgreSQL</text>
+<text x="175.0" y="425.0" font-size="13.5" font-weight="400" fill="#4A5A70" text-anchor="middle">ledger, accounts, customers</text>
+<rect x="370" y="200" width="210" height="76" rx="10" fill="#FFFFFF" stroke="#1B2B44" stroke-width="1.4"/>
+<text x="475.0" y="235.0" font-size="17" font-weight="600" fill="#1B2B44" text-anchor="middle">Debezium</text>
+<text x="475.0" y="257.0" font-size="13.5" font-weight="400" fill="#4A5A70" text-anchor="middle">reads the write-ahead log</text>
+<rect x="370" y="355" width="210" height="90" rx="10" fill="#FFFFFF" stroke="#1B2B44" stroke-width="1.4"/>
+<text x="475.0" y="397.0" font-size="17" font-weight="600" fill="#1B2B44" text-anchor="middle">Kafka</text>
+<text x="475.0" y="419.0" font-size="13.5" font-weight="400" fill="#4A5A70" text-anchor="middle">3 topics, ordered per row</text>
+<rect x="665" y="280" width="160" height="100" rx="10" fill="#FFFFFF" stroke="#1B2B44" stroke-width="1.4"/>
+<text x="745.0" y="318.0" font-size="17" font-weight="600" fill="#1B2B44" text-anchor="middle">Spark</text>
+<text x="745.0" y="340.0" font-size="13.5" font-weight="400" fill="#4A5A70" text-anchor="middle">micro-batches,</text>
+<text x="745.0" y="359.0" font-size="13.5" font-weight="400" fill="#4A5A70" text-anchor="middle">every 10 s</text>
+<path d="M860 202 v96 a70.0 12 0 0 0 140 0 v-96" fill="#E3ECDD" stroke="#1B2B44" stroke-width="1.4"/>
+<ellipse cx="930.0" cy="202" rx="70.0" ry="12" fill="#E3ECDD" stroke="#1B2B44" stroke-width="1.4"/>
+<text x="930.0" y="244.0" font-size="17" font-weight="600" fill="#1B2B44" text-anchor="middle">Bronze</text>
+<text x="930.0" y="266.0" font-size="13.5" font-weight="400" fill="#4A5A70" text-anchor="middle">every change,</text>
+<text x="930.0" y="285.0" font-size="13.5" font-weight="400" fill="#4A5A70" text-anchor="middle">full history</text>
+<path d="M860 362 v96 a70.0 12 0 0 0 140 0 v-96" fill="#E3ECDD" stroke="#1B2B44" stroke-width="1.4"/>
+<ellipse cx="930.0" cy="362" rx="70.0" ry="12" fill="#E3ECDD" stroke="#1B2B44" stroke-width="1.4"/>
+<text x="930.0" y="404.0" font-size="17" font-weight="600" fill="#1B2B44" text-anchor="middle">Silver</text>
+<text x="930.0" y="426.0" font-size="13.5" font-weight="400" fill="#4A5A70" text-anchor="middle">current state,</text>
+<text x="930.0" y="445.0" font-size="13.5" font-weight="400" fill="#4A5A70" text-anchor="middle">kept by MERGE</text>
+<rect x="1075" y="285" width="115" height="90" rx="10" fill="#FFFFFF" stroke="#1B2B44" stroke-width="1.4"/>
+<text x="1132.5" y="327.0" font-size="17" font-weight="600" fill="#1B2B44" text-anchor="middle">Trino</text>
+<text x="1132.5" y="349.0" font-size="13.5" font-weight="400" fill="#4A5A70" text-anchor="middle">SQL engine</text>
+<path d="M1220 277 v116 a60.0 12 0 0 0 120 0 v-116" fill="#E3ECDD" stroke="#1B2B44" stroke-width="1.4"/>
+<ellipse cx="1280.0" cy="277" rx="60.0" ry="12" fill="#E3ECDD" stroke="#1B2B44" stroke-width="1.4"/>
+<text x="1280.0" y="329.0" font-size="17" font-weight="600" fill="#1B2B44" text-anchor="middle">dbt models</text>
+<text x="1280.0" y="351.0" font-size="13.5" font-weight="400" fill="#4A5A70" text-anchor="middle">status history,</text>
+<text x="1280.0" y="370.0" font-size="13.5" font-weight="400" fill="#4A5A70" text-anchor="middle">daily balances</text>
+<rect x="1075" y="580" width="265" height="92" rx="10" fill="#FFFFFF" stroke="#1B2B44" stroke-width="1.4"/>
+<text x="1207.5" y="614.0" font-size="17" font-weight="600" fill="#1B2B44" text-anchor="middle">Dagster</text>
+<text x="1207.5" y="636.0" font-size="13.5" font-weight="400" fill="#4A5A70" text-anchor="middle">hourly: rebuild dbt models</text>
+<text x="1207.5" y="655.0" font-size="13.5" font-weight="400" fill="#4A5A70" text-anchor="middle">nightly: compact small files</text>
+<path d="M175 276 V334" fill="none" stroke="#1B2B44" stroke-width="1.6" marker-end="url(#arr)"/>
+<circle cx="198" cy="305" r="12" fill="#B3261E"/>
+<text x="198" y="309.6" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="152" y="310" font-size="13" font-weight="500" fill="#4A5A70" text-anchor="end">writes</text>
+<path d="M280 400 H322 V238 H364" fill="none" stroke="#1B2B44" stroke-width="1.6" marker-end="url(#arr)"/>
+<circle cx="322" cy="318" r="12" fill="#B3261E"/>
+<text x="322" y="322.6" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="330" y="230" font-size="13" font-weight="500" fill="#4A5A70" text-anchor="start">WAL</text>
+<path d="M475 276 V349" fill="none" stroke="#1B2B44" stroke-width="1.6" marker-end="url(#arr)"/>
+<circle cx="498" cy="312" r="12" fill="#B3261E"/>
+<text x="498" y="316.6" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<path d="M580 400 H622 V330 H659" fill="none" stroke="#1B2B44" stroke-width="1.6" marker-end="url(#arr)"/>
+<circle cx="622" cy="365" r="12" fill="#B3261E"/>
+<text x="622" y="369.6" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<path d="M825 312 H842 V250 H854" fill="none" stroke="#1B2B44" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M825 348 H842 V410 H854" fill="none" stroke="#1B2B44" stroke-width="1.6" marker-end="url(#arr)"/>
+<circle cx="842" cy="330" r="12" fill="#B3261E"/>
+<text x="842" y="334.6" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<path d="M1000 250 H1035 V312 H1069" fill="none" stroke="#1B2B44" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M1000 410 H1035 V348 H1069" fill="none" stroke="#1B2B44" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M1190 330 H1214" fill="none" stroke="#1B2B44" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M1132 580 V381" fill="none" stroke="#4A5A70" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arrD)"/>
+<circle cx="1112" cy="548" r="12" fill="#B3261E"/>
+<text x="1112" y="552.6" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<circle cx="1152" cy="548" r="12" fill="#B3261E"/>
+<text x="1152" y="552.6" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<path d="M930 470 V625 H175 V466" fill="none" stroke="#4A5A70" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arrD)"/>
+<circle cx="550" cy="625" r="12" fill="#B3261E"/>
+<text x="550" y="629.6" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+<text x="575" y="612" font-size="13" font-weight="500" fill="#4A5A70" text-anchor="start">reconciled to the cent: every row, balance and transfer</text>
+<line x1="40" y1="712" x2="80" y2="712" stroke="#1B2B44" stroke-width="1.6"/>
+<text x="90" y="717" font-size="13" font-weight="400" fill="#4A5A70" text-anchor="start">data flow</text>
+<line x1="190" y1="712" x2="230" y2="712" stroke="#4A5A70" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="240" y="717" font-size="13" font-weight="400" fill="#4A5A70" text-anchor="start">scheduled job or check</text>
+<rect x="420" y="702" width="22" height="20" rx="4" fill="#E3ECDD" stroke="#1B2B44" stroke-width="1.2"/>
+<text x="452" y="717" font-size="13" font-weight="400" fill="#4A5A70" text-anchor="start">stored table</text>
+<circle cx="574" cy="712" r="12" fill="#B3261E"/>
+<text x="574" y="716.6" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">n</text>
+<text x="594" y="717" font-size="13" font-weight="400" fill="#4A5A70" text-anchor="start">step in the README walkthrough</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4NDhkMTY4MS1kYzIwLTQ4ZjctODljZC03MTc3NzQzNTlmNDAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaDGWrFErNjPBAMRlVMWKm5IAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoyOGU3MWMyNC1mYjUwLTQzMjItYmYwMC0zMmI2NTNlM2RiNTdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNouwkgSyF+Cpa8idhHMfAdxgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggkwCmw5Gz3z4GC0bUdj+Kvz4oEDKRnC2CvQUkYcKHRC2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLJ8wdHhACTZVMPxXqU71HkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBRZ8gmRUxtCxo/6s3bg3m33C7h4uTNeKf92Z7y4eLRJZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSrAZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjg0OGQxNjgxLWRjMjAtNDhmNy04OWNkLTcxNzc3NDM1OWY0MC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjExODhiMjk4LTlhMTktNDViZS1hMTM2LTBhMmViMTEzZDAyNnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCTAKbDkbPfPgYLRtR2P4q/PigQMpGcLYK9BSRhwodELaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggzZZYXZN4cmKJLBKPjPsyRbyYy5Lq5n0Z/jX41nWxtCyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg0yTB1/B5RbOlGk1X+fbnEX8J5oMCRZpPya6HopQtQdZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMJ1zHwuMwOEPbCp/J8NDIfEJdaGd3xYTyiVH2d8oR1bFu2POVL9bDpksT8gQy7CPyxJeoEZ0K3EHbvbcEzqI9o=</c2pa:manifest></metadata></svg>

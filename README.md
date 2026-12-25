@@ -12,36 +12,11 @@ Everything runs locally with Docker Compose.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    subgraph SRC["1 · The bank"]
-        GEN["Generator<br/>fake customers"] -->|writes| PG[("PostgreSQL<br/>ledger")]
-    end
-
-    subgraph CDC["2 · Change capture"]
-        DBZ["Debezium<br/>reads the WAL"] --> KAFKA[["Kafka<br/>3 topics"]]
-    end
-
-    subgraph LAKE["3 · Lakehouse: Apache Iceberg on S3 storage"]
-        SPARK["Spark<br/>every 10 s"] --> BRONZE[("Bronze<br/>every change")]
-        SPARK --> SILVER[("Silver<br/>current state")]
-    end
-
-    subgraph ANALYTICS["4 · Analytics"]
-        TRINO["Trino<br/>SQL engine"] --> MODELS[("dbt models<br/>history, daily balances")]
-    end
-
-    DAGSTER["Dagster<br/>hourly dbt · nightly cleanup"]
-
-    PG -->|WAL| DBZ
-    KAFKA --> SPARK
-    BRONZE --> TRINO
-    SILVER --> TRINO
-    DAGSTER -.-> TRINO
-    SILVER -.->|reconciled to the cent| PG
-```
+![How a change flows through Ledger Lakehouse: the bank, change capture, lakehouse and analytics, with Dagster scheduling and reconciliation back to the bank](docs/images/architecture.svg)
 
 ### Follow one coffee purchase
+
+The numbers match the red markers in the diagram.
 
 1. **The customer pays.** The generator spends $4.50 at a coffee shop. PostgreSQL saves the transaction and lowers the balance in one database transaction, so both happen or neither does.
 2. **The log notes it.** PostgreSQL writes the change to its write-ahead log at a position (LSN) that only ever increases.
@@ -229,10 +204,10 @@ ledger-lakehouse/
 
 | Stage | Scope | Status |
 |---|---|---|
-| 1. Change capture | PostgreSQL ledger, workload generator, Debezium to Kafka | Complete |
-| 2. Lakehouse | Spark to Iceberg bronze and silver, reconciliation, unit tests | Complete |
-| 3. Models | Trino, dbt account status history (SCD Type 2) and daily balances | Complete |
-| 4. Orchestration | Dagster: hourly dbt refresh, nightly Iceberg maintenance | Complete |
+| 1. Change capture | PostgreSQL ledger, workload generator, Debezium to Kafka | ✅ Complete |
+| 2. Lakehouse | Spark to Iceberg bronze and silver, reconciliation, unit tests | ✅ Complete |
+| 3. Models | Trino, dbt account status history (SCD Type 2) and daily balances | ✅ Complete |
+| 4. Orchestration | Dagster: hourly dbt refresh, nightly Iceberg maintenance | ✅ Complete |
 | 5. Presentation and cloud | Project page, docs site, demo video; optional AWS deployment with Terraform | Next |
 
 ---
@@ -244,5 +219,3 @@ ledger-lakehouse/
 - **Streaming writes need housekeeping.** A 10-second trigger leaves a trail of small files and snapshots, so compaction is part of running the pipeline.
 - **Check documentation against the version you run.** Settings get renamed between releases; pinning versions and reading that version's docs avoided silent misconfiguration.
 - **Small things break containers.** YAML indentation and Windows line endings each caused a failure; `docker compose config -q` and `.gitattributes` now catch them.
-
-All credentials in this repository are for local containers only.
