@@ -1,0 +1,6 @@
+dagster==1.13.35
+dagster-webserver==1.13.35
+dagster-dbt==0.29.35
+dbt-core==1.12.8
+dbt-trino==1.12.0
+trino==0.341.0

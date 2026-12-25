@@ -179,9 +179,29 @@ services:
       - ./dbt:/dbt
     ports:
       - "8085:8085"   # dbt docs site (Step 3.5)
-      
+
+ # ---------------------------------------------------------------- Stage 4
+  # Scheduler and UI for the dbt refresh and the nightly Iceberg maintenance.
+  dagster:
+    build: ./orchestration
+    image: ledger-dagster
+    depends_on:
+      trino:
+        condition: service_healthy
+    environment:
+      DBT_PROJECT_DIR: /dbt
+      TRINO_HOST: trino
+      TRINO_PORT: "8080"
+    ports:
+      - "3000:3000"   # Dagster UI
+    volumes:
+      - ./dbt:/dbt
+      - ./orchestration/ledger_orchestration:/opt/dagster/app/ledger_orchestration
+      - dagster_home:/opt/dagster/home
+
 volumes:
   pgdata:
   kafkadata:
   seaweeddata:
   checkpoints:
+  dagster_home:

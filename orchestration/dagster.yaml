@@ -1,0 +1,4 @@
+# Dagster instance settings. Run history and schedules are stored in DAGSTER_HOME
+# (a Docker volume), using SQLite by default.
+telemetry:
+  enabled: false
