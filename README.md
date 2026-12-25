@@ -6,7 +6,7 @@ A fake bank runs in PostgreSQL. Debezium reads its write-ahead log and streams e
 
 Everything runs locally with Docker Compose.
 
-**Status:** Stages 1–4 complete (capture, lakehouse, models, orchestration). Stage 5 (deploying on cloud) is next.
+**Status:** Stages 1–4 complete (capture, lakehouse, models, orchestration). Stage 5 (presentation and cloud) is next.
 
 ---
 
@@ -204,11 +204,11 @@ ledger-lakehouse/
 
 | Stage | Scope | Status |
 |---|---|---|
-| 1. Change capture | PostgreSQL ledger, workload generator, Debezium to Kafka | ✅ Complete |
-| 2. Lakehouse | Spark to Iceberg bronze and silver, reconciliation, unit tests | ✅ Complete |
-| 3. Models | Trino, dbt account status history (SCD Type 2) and daily balances | ✅ Complete |
-| 4. Orchestration | Dagster: hourly dbt refresh, nightly Iceberg maintenance | ✅ Complete |
-| 5. Presentation and cloud | Project page, docs site, demo video; optional AWS deployment with Terraform | Next |
+| 1. Change capture | PostgreSQL ledger, workload generator, Debezium to Kafka | Complete |
+| 2. Lakehouse | Spark to Iceberg bronze and silver, reconciliation, unit tests | Complete |
+| 3. Models | Trino, dbt account status history (SCD Type 2) and daily balances | Complete |
+| 4. Orchestration | Dagster: hourly dbt refresh, nightly Iceberg maintenance | Complete |
+| 5. Cloud deployment | AWS deployment with Terraform | Next |
 
 ---
 
