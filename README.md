@@ -6,7 +6,7 @@ A fake bank runs in PostgreSQL. Debezium reads its write-ahead log and streams e
 
 Everything runs locally with Docker Compose.
 
-**Status:** Stages 1–4 complete (capture, lakehouse, models, orchestration). Stage 5 (presentation and cloud) is next.
+**Status:** Stages 1–4 complete (capture, lakehouse, models, orchestration). Stage 5 (cloud deployment) is next.
 
 ---
 
