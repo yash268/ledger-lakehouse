@@ -59,7 +59,7 @@ The numbers match the red markers in the diagram.
 **Needs:** Docker Desktop with 8 GB of memory, Git, about 20 GB of disk. On Windows, use the WSL 2 backend.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/ledger-lakehouse.git
+git clone https://github.com/yash268/ledger-lakehouse.git
 cd ledger-lakehouse
 ```
 
